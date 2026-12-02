@@ -1,4 +1,4 @@
-# inspired by Mooney et al. 2023, Molecular Biology and Evolution, Figure 2A&B :)
+# inspired by Mooney et al. 2023, Molecular Biology and Evolution, Figure 2A :)
 #   One row per dhole, each thin bar is the het of one 100 kb window (ANGSD), along chromosomes 1-38. Same y-axis (heterozygosity per kb) for each row so heterozygosity can be compared...
 #   Long gaps are thus prob runs of homozygosity.
 #   Chromosomes differentiated by color
