@@ -1,4 +1,4 @@
-# Inspired by Mooney et al. 2023, Molecular Biology and Evolution, Figure 2A&B :)
+# Inspired by Mooney et al. 2023, Molecular Biology and Evolution, Figure 2A :)
 # only difference from the while script is SHOW <- c
 
 library(tidyverse)
