@@ -78,7 +78,7 @@ labeled <- samples %>% filter(group == "Dhole" | label == "Mexican wolf")
 
 fig5 <- ggplot(samples, aes(x = het_per_kb, y = roh_pct, color = group)) +
   geom_point(size = 2.8) +
-  geom_text_repel(data = labeled, aes(label = label), size = 3, color = "grey20",
+  geom_text_repel(data = labeled, aes(label = label), size = 3, color = "grey20", family = FONT,
                   min.segment.length = 0, seed = 1) +
   scale_color_manual(values = group_colors, name = NULL) +
   expand_limits(x = 0, y = 0) +
