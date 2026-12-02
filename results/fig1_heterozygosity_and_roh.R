@@ -15,10 +15,10 @@ ROHAN_DIR <- "~/dhole_project/rohan/size200k_rohmu_2e-4"
 OUT_DIR   <- "~/dhole_project/figures"
 dir.create(OUT_DIR, showWarnings = FALSE)
 
-FONT_SIZE  <- 10    # axis titles and legends (points)
-NAME_SIZE  <- 8     # animal names between the panels (points)
-BAR_WIDTH  <- 0.7   # bar thickness; 1 = bars touch, smaller = thinner
-FIG_WIDTH  <- 9     # saved figure size, in inches
+FONT_SIZE  <- 10    
+NAME_SIZE  <- 8     
+BAR_WIDTH  <- 0.7   
+FIG_WIDTH  <- 9     
 FIG_HEIGHT <- 8
 FONT <- "serif"
 
