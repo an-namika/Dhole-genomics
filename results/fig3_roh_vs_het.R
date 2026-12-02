@@ -3,7 +3,7 @@
 #
 # however, this seems to show that canids with similar heterozygosity can differ a lot in F_ROH.
 # our interpretation: ? 
-#   Low het + low F_ROH = diversity lost long ago and spread evenly (small for a long time)
+#   Low het + low F_ROH = diversity lost long ago and spread evenly (i.e. small population size for a long time)
 #   Low het + high F_ROH = diversity lost recently, through inbreeding
 
 library(tidyverse)
