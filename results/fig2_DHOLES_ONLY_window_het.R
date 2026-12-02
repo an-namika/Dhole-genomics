@@ -8,6 +8,7 @@ library(tidyverse)
 HET_DIR <- "~/dhole_project/het_results"
 OUT_DIR <- "~/dhole_project/figures"
 dir.create(OUT_DIR, showWarnings = FALSE)
+FONT <- "serif"
 
 SHOW <- c("India (wild)", "San Diego Zoo", "Beijing Zoo", "Berlin Zoo", "C01A", "Hebei")
 Y_MAX <- 3   
@@ -82,7 +83,7 @@ fig2 <- ggplot(windows, aes(x = pos / 1e6, y = het_per_kb, fill = group, alpha =
   scale_alpha_manual(values = c("TRUE" = 1, "FALSE" = 0.35), guide = "none") +
   scale_y_continuous(limits = c(0, Y_MAX), breaks = c(0, Y_MAX)) +
   labs(x = "Chromosome", y = "Heterozygosity per kb (100 kb windows)") +
-  theme_classic(base_size = 9) +
+  theme_classic(base_size = 9, base_family = FONT) +
   theme(panel.spacing.x = unit(0, "pt"),
         panel.spacing.y = unit(6, "pt"),
         axis.text.x = element_blank(),
