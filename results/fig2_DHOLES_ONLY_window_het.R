@@ -1,5 +1,5 @@
 # inspired by Mooney et al. 2023, Molecular Biology and Evolution, Figure 2A :)
-#   One row per dhole, each thin bar is the het of one 100 kb window (ANGSD), along chromosomes 1-38. Same y-axis for each row so heterozygosity can be compared...
+#   One row per dhole, each thin bar is the het of one 100 kb window (ANGSD), along chromosomes 1-38. Same y-axis (heterozygosity per kb) for each row so heterozygosity can be compared...
 #   Long gaps are thus prob runs of homozygosity.
 #   Chromosomes differentiated by color
 
@@ -10,7 +10,7 @@ OUT_DIR <- "~/dhole_project/figures"
 dir.create(OUT_DIR, showWarnings = FALSE)
 
 SHOW <- c("India (wild)", "San Diego Zoo", "Beijing Zoo", "Berlin Zoo", "C01A", "Hebei")
-Y_MAX <- 3   # top of the y-axis (heterozygosity per kb); taller windows are cut off at this value
+Y_MAX <- 3   
 
 samples <- tribble(
   ~file,                              ~label,                 ~group,
