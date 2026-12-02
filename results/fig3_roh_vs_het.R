@@ -13,6 +13,7 @@ HET_DIR   <- "~/dhole_project/het_results"
 ROHAN_DIR <- "~/dhole_project/rohan/size200k_rohmu_2e-4"
 OUT_DIR   <- "~/dhole_project/figures"
 dir.create(OUT_DIR, showWarnings = FALSE)
+FONT <- "serif"
 
 samples <- tribble(
   ~file,                              ~label,                 ~group,
@@ -83,7 +84,7 @@ fig5 <- ggplot(samples, aes(x = het_per_kb, y = roh_pct, color = group)) +
   expand_limits(x = 0, y = 0) +
   labs(x = "Genome-wide heterozygosity (per kb)",
        y = "% of genome in ROH") +
-  theme_classic(base_size = 11)
+  theme_classic(base_size = 11, base_family = FONT)
 print(fig5)
 
 ggsave(file.path(OUT_DIR, "fig5_roh_vs_het.png"), fig5, width = 7, height = 5, dpi = 300)
