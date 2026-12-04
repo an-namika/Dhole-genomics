@@ -65,7 +65,7 @@ roh <- roh %>%
   mutate(length_mb = ROH_LENGTH / 1e6,
          class = cut(length_mb, breaks = c(0, 1, 10, Inf),      # anything under 1 Mb is "0.2-1 Mb"
                      labels = names(roh_colors), right = FALSE))
-
+  
 roh_totals <- roh %>%
   group_by(label, class) %>%
   summarise(roh_gb = sum(length_mb) / 1000, .groups = "drop") %>%
