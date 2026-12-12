@@ -45,3 +45,45 @@ awk '$4 < 1.0 {print $1"\t"$2"\t"$3}' ${REF_GENOME}/genmap_100.bedgraph \
   | bedtools merge -i - > ${REF_GENOME}/unmappable_mask_100.bed
 awk '$4 < 1.0 {print $1"\t"$2"\t"$3}' ${REF_GENOME}/genmap_076.bedgraph \
   | bedtools merge -i - > ${REF_GENOME}/unmappable_mask_076.bed
+
+-------------------
+
+
+#!/bin/bash
+#SBATCH --job-name=genmap
+#SBATCH --account=commons
+#SBATCH --partition=commons
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64G
+#SBATCH --time=24:00:00
+#SBATCH --output=/scratch/ak308/Dholes/output/genmap_%j.out
+#SBATCH --error=/scratch/ak308/Dholes/output/genmap_%j.err
+
+# Mappability of the reference genome (adapted from the genmap.slurm template)
+
+source $(conda info --base)/etc/profile.d/conda.sh
+conda activate genmap_env        # needs genmap and bedtools
+
+REF_GENOME=""
+OUT_DIR=/scratch/ak308/Dholes/03_qc_tracks/mappability
+mkdir -p ${OUT_DIR}
+
+if [ -z "${REF_GENOME}" ] || [ ! -f "${REF_GENOME}" ]; then
+  echo "Set REF_GENOME to the reference FASTA before running (now: '${REF_GENOME}')"; exit 1
+fi
+
+if [ ! -d ${OUT_DIR}/genmap_index ]; then
+  genmap index -F ${REF_GENOME} -I ${OUT_DIR}/genmap_index
+fi
+
+genmap map -K 150 -E 3 -I ${OUT_DIR}/genmap_index -O ${OUT_DIR}/genmap_150 -bg -T ${SLURM_CPUS_PER_TASK}
+genmap map -K 100 -E 2 -I ${OUT_DIR}/genmap_index -O ${OUT_DIR}/genmap_100 -bg -T ${SLURM_CPUS_PER_TASK}
+
+for K in 150 100; do
+  awk '$4 < 1.0 {print $1"\t"$2"\t"$3}' ${OUT_DIR}/genmap_${K}.bedgraph \
+    | bedtools merge -i - > ${OUT_DIR}/unmappable_mask_${K}.bed
+done
+
+echo "Done. Files in ${OUT_DIR}"
+
