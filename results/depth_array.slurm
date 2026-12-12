@@ -40,3 +40,38 @@ NAME=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${FILE_LIST} | cut -f 2)
 #In this array, I am just running mosdepth with a window size of 100kb
 #And output name is the name in $NAME followed by _cov_100kb.
 mosdepth --by 100000 "${OUT_DIR}/${NAME}_cov_100kb" "${BAM_DIR}/${INPUT_BAM}"
+
+----
+
+#!/bin/bash
+#SBATCH --job-name=mosdepth_100kb
+#SBATCH --account=commons
+#SBATCH --partition=commons
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=24:00:00
+#SBATCH --array=1-9%5
+#SBATCH --output=/scratch/ak308/Dholes/output/mosdepth_100kb_%A_%a.out
+#SBATCH --error=/scratch/ak308/Dholes/output/mosdepth_100kb_%A_%a.err
+
+source $(conda info --base)/etc/profile.d/conda.sh
+conda activate mosdepth_env
+
+BAM_DIR=/scratch/ak308/Dholes/00_alignment/dedup_bams
+OUT_DIR=/scratch/ak308/Dholes/03_qc_tracks/depth
+mkdir -p ${OUT_DIR}
+
+SAMPLES=(Dhole_SO15487_India_wild Dhole_USNM587829_SDZoo Dhole_SAMN03168405_China_merged
+         SRR8049189 Dhole_SAMN47341506_merged Dhole_SAMN62621803_merged
+         SRR7107780 SRR21985471 ERR7672420)
+
+SAMPLE=${SAMPLES[$((SLURM_ARRAY_TASK_ID - 1))]}
+BAM=${BAM_DIR}/${SAMPLE}.dedup.bam
+if [ ! -f "${BAM}" ]; then echo "BAM not found: ${BAM}"; exit 1; fi
+echo "Task ${SLURM_ARRAY_TASK_ID}: ${SAMPLE}"
+
+mosdepth -n -t ${SLURM_CPUS_PER_TASK} --by 100000 ${OUT_DIR}/${SAMPLE}_cov_100kb ${BAM}
+
+echo "Done: ${OUT_DIR}/${SAMPLE}_cov_100kb.regions.bed.gz"
+
