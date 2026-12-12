@@ -51,7 +51,7 @@ mosdepth --by 100000 "${OUT_DIR}/${NAME}_cov_100kb" "${BAM_DIR}/${INPUT_BAM}"
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=24:00:00
-#SBATCH --array=1-9%5
+#SBATCH --array=1-28%5
 #SBATCH --output=/scratch/ak308/Dholes/output/mosdepth_100kb_%A_%a.out
 #SBATCH --error=/scratch/ak308/Dholes/output/mosdepth_100kb_%A_%a.err
 
@@ -64,7 +64,13 @@ mkdir -p ${OUT_DIR}
 
 SAMPLES=(Dhole_SO15487_India_wild Dhole_USNM587829_SDZoo Dhole_SAMN03168405_China_merged
          SRR8049189 Dhole_SAMN47341506_merged Dhole_SAMN62621803_merged
-         SRR7107780 SRR21985471 ERR7672420)
+         ERR7672420 ERR7672419
+         SRR21985477 SRR21985471 SRR21985472 SRR21985474
+         SRR7107780
+         SRR8380700 SRR8380710 SRR8380711 SRR8380720
+         Dhole_SAMEA8718190_merged Dhole_SAMEA8718191_merged Dhole_SAMEA8718192_merged
+         SRR7107783
+         SRR7107776 SRR7107777 SRR7107778 SRR7107786 SRR7107787 SRR8380712 SRR8380721)
 
 SAMPLE=${SAMPLES[$((SLURM_ARRAY_TASK_ID - 1))]}
 BAM=${BAM_DIR}/${SAMPLE}.dedup.bam
@@ -74,4 +80,3 @@ echo "Task ${SLURM_ARRAY_TASK_ID}: ${SAMPLE}"
 mosdepth -n -t ${SLURM_CPUS_PER_TASK} --by 100000 ${OUT_DIR}/${SAMPLE}_cov_100kb ${BAM}
 
 echo "Done: ${OUT_DIR}/${SAMPLE}_cov_100kb.regions.bed.gz"
-
